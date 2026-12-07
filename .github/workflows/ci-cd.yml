@@ -35,6 +35,9 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Run TypeScript Typecheck
+        run: npm run typecheck
+
       - name: Run Vitest unit & integration tests with coverage
         run: npm run test:coverage
 

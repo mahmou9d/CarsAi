@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: true,
-    setupFiles: ["./tests/setup.js"],
+    setupFiles: ["./tests/setup.ts"],
     include: ["tests/**/*.test.{js,mjs,ts,tsx}"],
     exclude: ["node_modules", ".next", "tests/e2e/**"],
     clearMocks: true,
@@ -14,12 +14,12 @@ export default defineConfig({
       reporter: ["text", "html", "json-summary"],
       reportsDirectory: "./coverage",
       include: [
-        "lib/helpers.js",
-        "lib/utils.js",
-        "lib/auth.js",
-        "actions/test-drive.js",
-        "actions/car-listing.js",
-        "app/api/**/*.js",
+        "lib/helpers.ts",
+        "lib/utils.ts",
+        "lib/auth.ts",
+        "actions/test-drive.ts",
+        "actions/car-listing.ts",
+        "app/api/**/*.ts",
       ],
       exclude: ["lib/generated/**", "node_modules/**", ".next/**"],
       thresholds: {
