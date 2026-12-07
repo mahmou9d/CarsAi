@@ -1,17 +1,22 @@
-# 🚗 CarsAI — Full-Stack AI Car Marketplace
+# 🚗 CarsAI — AI-Powered Car Marketplace & Dealership Platform
 
-A modern full-stack car marketplace and dealership management platform built with **Next.js 16 (App Router)**, **React 19**, **Prisma**, **PostgreSQL**, **Supabase**, **Google Gemini AI**, and **Arcjet**.
+**CarsAI** is a full-stack web platform for buying, selling, comparing, financing, and servicing cars, powered by **Google Gemini AI**.
 
----
+### What Does the Website Do?
+CarsAI connects **car buyers/owners** with a **dealership management portal**:
 
-## ✨ Key Features
+- **For Customers:**
+  - **Browse & Smart Search (`/`, `/cars`):** Search cars by keyword, filter by make, body type, fuel type, transmission, and price range, or **upload a car photo** so Gemini AI identifies the make, body type, and color and finds matching cars.
+  - **Car Details & Tools (`/cars/[id]`, `/compare`, `/finance`):** View full specifications, image gallery, reviews, similar cars, calculate monthly installments (EMI), and compare multiple cars side by side.
+  - **AI Car Assistant:** Interactive AI assistant to help users choose vehicles and answer questions.
+  - **Book Test Drives (`/test-drive/[id]`, `/reservations`):** Pick an available date and time slot based on dealership working hours, and manage or cancel reservations.
+  - **Wishlist (`/saved-cars`):** Save favorite cars for later.
+  - **Sell / Trade-In & Services (`/sell-or-trade`, `/services`, `/track-request`):** Submit a car for trade-in/sale valuation, book maintenance services, and track request status using a reference ID.
 
-- **Car Marketplace & Search:** Browse, filter (make, body type, fuel type, transmission, price range), sort, and paginate available vehicles.
-- **AI-Powered Experience:** Google Gemini AI integration for smart car search and interactive assistant support.
-- **Test Drive Bookings:** Real-time slot availability based on dealership working hours, booking management, and cancellation.
-- **User Features:** Wishlist (saved cars), car comparison, recently viewed cars, EMI calculator, trade-in requests, service bookings, and inquiries.
-- **Admin Dashboard:** Manage cars, test drives, inquiries, users, and dealership settings/working hours.
-- **Security & Rate Limiting:** Supabase authentication & storage + Arcjet protection.
+- **For Dealership Admins (`/admin/*`):**
+  - **Dashboard & Reports (`/admin`, `/admin/reports`, `/admin/logs`):** Monitor inventory, bookings, revenue/activity reports, and system logs.
+  - **Car & Inspection Management (`/admin/cars`, `/admin/cars/create`, `/admin/cars/[id]/edit`, `/admin/cars/inspection`):** Add, edit, or remove cars (with Supabase image storage and AI spec extraction) and manage vehicle inspection reports.
+  - **Operations Management:** Handle test drive bookings (`/admin/test-drives`), customer inquiries (`/admin/inquiries`), service appointments (`/admin/services`), trade-in requests (`/admin/trade-ins`), user roles (`/admin/users`), and dealership profile & working hours (`/admin/settings`).
 
 ---
 
@@ -33,11 +38,11 @@ A modern full-stack car marketplace and dealership management platform built wit
 
 ```text
 front/
-├── actions/                  # Next.js Server Actions (cars, test-drive, admin, etc.)
+├── actions/                  # Next.js Server Actions (cars, test-drive, admin, assistant, etc.)
 ├── app/                      # App Router pages & API routes
-│   ├── (admin)/              # Admin dashboard pages & components
+│   ├── (admin)/admin/        # Admin dashboard, cars, inspections, bookings, users, settings
 │   ├── (auth)/               # Sign-in / Sign-up pages
-│   ├── (main)/               # Public & user pages (cars, test-drive, saved-cars, etc.)
+│   ├── (main)/               # Cars listing/details, compare, finance, test-drive, services, track-request
 │   └── api/                  # REST API route handlers (/api/auth/*, /api/similar-cars)
 ├── components/               # Reusable UI & car components
 ├── hooks/                    # Custom React hooks
