@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Enable standalone output for minimal production Docker images
+  output: "standalone",
   images: {
     remotePatterns: [
       {

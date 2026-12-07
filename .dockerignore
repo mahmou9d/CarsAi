@@ -1,0 +1,36 @@
+# Ignore dependencies and build artifacts (will be installed/built inside container)
+node_modules
+.next
+out
+build
+
+# Ignore generated Prisma client (regenerated during Docker build)
+lib/generated/prisma
+
+# Ignore version control and deployment metadata
+.git
+.gitignore
+.vercel
+
+# Ignore environment files and secrets (never bake secrets into the image)
+.env
+.env.*
+!.env.example
+
+# Ignore logs and debug files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# Ignore OS and editor files
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Ignore documentation
+README.md
+AGENTS.md
+*.md
+
