@@ -48,17 +48,20 @@ CMD ["npm", "run", "dev"]
 FROM base AS builder
 
 # Public env vars needed at build time by Next.js client bundle (no secrets here!)
-ARG NEXT_PUBLIC_SUPABASE_URL
-ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
-ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
-ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY
+ARG NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co
+ARG NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder-anon-key
+ENV NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL:-https://placeholder.supabase.co}
+ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY:-placeholder-anon-key}
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/lib/generated ./lib/generated
 COPY . .
 
-# Generate Prisma client and build Next.js (skipping prisma db push during build)
-RUN npx prisma generate && npx next build
+# Generate Prisma client and build Next.js (skipping prisma db push during build).
+# A dummy SUPABASE_SERVICE_ROLE_KEY is provided only for build-time module evaluation
+# and is never included in the final runner image.
+RUN npx prisma generate && \
+    SUPABASE_SERVICE_ROLE_KEY="build-time-placeholder" npx next build
 
 # ==============================================================================
 # Stage 5: Production Runner (minimal image, non-root user)
